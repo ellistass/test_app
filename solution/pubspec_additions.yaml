@@ -1,0 +1,63 @@
+# pubspec_additions.yaml
+#
+# Merge these entries into your existing pubspec.yaml.
+# All version constraints are the minimum required — raise them if your
+# project already uses newer versions.
+
+# ── Dependencies ──────────────────────────────────────────────────────────────
+dependencies:
+  # On-device ML inference
+  tflite_flutter: ^0.10.4        # Interpreter, InterpreterOptions, reshape()
+
+  # Image decoding & preprocessing
+  image: ^4.1.3                  # img.decodeImage, img.copyResize, pixel.r/g/b
+
+  # Image picker (camera + gallery)
+  image_picker: ^1.1.2
+
+  # Functional error handling
+  dartz: ^0.10.1                 # Either<Failure, T>
+
+  # State management
+  flutter_bloc: ^8.1.5           # BlocConsumer, BlocBuilder, context.read<>
+  bloc: ^8.1.4                   # Bloc, Cubit base
+
+  # Dependency injection
+  get_it: ^7.6.7
+
+  # Value equality
+  equatable: ^2.0.5
+
+  # Routing
+  go_router: ^13.2.1
+
+  # Form validation (if you add form cubits)
+  formz: ^0.7.0
+
+# ── Dev dependencies ──────────────────────────────────────────────────────────
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  bloc_test: ^9.1.7
+  mocktail: ^1.0.4
+
+# ── Flutter assets ─────────────────────────────────────────────────────────────
+# Add these under the existing flutter: > assets: key in pubspec.yaml:
+#
+# flutter:
+#   assets:
+#     - assets/models/FBH_int8.tflite
+#     - assets/models/PCH_int8.tflite
+#     - assets/models/PDB_int8.tflite
+#
+# Also ensure the model files are present at:
+#   android/app/src/main/assets/   (Android — tflite_flutter reads from here)
+#   or declared as Flutter assets  (tflite_flutter ≥0.10 uses Flutter asset loading)
+
+# ── Platform notes ────────────────────────────────────────────────────────────
+# Android: add to android/app/build.gradle under android { }:
+#   aaptOptions {
+#       noCompress "tflite"
+#   }
+#
+# iOS: no extra steps — tflite_flutter bundles its own XCFramework.
